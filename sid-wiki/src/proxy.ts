@@ -64,5 +64,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|icons/).*)'],
+  // Fichiers publics (icônes, décors des fêtes) servis tels quels, connecté ou non : sans
+  // « fonds/ », la page de connexion recevait sa propre page HTML à la place des décors.
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|icons/|fonds/).*)'],
 };
